@@ -60,8 +60,9 @@ Ranges appear where some later projects are still open and their outcome against
 ## Data Decisions
 
 - PIDs are read as text, so IDs like `72` don't turn into `72.0` and fail to join across files.
+- One forecast date with the year 3026 (a typo for 2026) is treated as blank.
 - Budget rows without a PID are linked to a project through their FMS ID when that ID belongs to exactly one project (3,355 rows).
-- Where a budget line appears more than once in the same period with different amounts, the largest amount is used. Adding them instead changes the budget size group for 10 of 729 projects.
+- Where a budget line appears more than once in the same period with different amounts, the largest amount is used. Adding them instead wouldn't move any of the 729 cohort projects into a different budget size group.
 - Excluded: projects first reported as already finished (no forecast to measure against), forecasts already in the past when reported, 3 cancelled projects, and 21 projects that left the data without being reported finished.
 - 159 of 667 finished projects still had a forecast date reported after they had already finished. This is consistent with normal reporting lag and doesn't explain the early finishes, so these projects stay in.
 
